@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task 1 - Real Time Form Validation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --valid: #16a34a;
+      --invalid: #dc2626;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --text: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e5e7eb, #f9fafb);
+      color: var(--text);
+      padding: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    p.subtitle {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+      outline: none;
+      background-color: #f9fafb;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+      border-color: #3b82f6;
+      background-color: #ffffff;
+    }
+
+    input.valid {
+      border-color: var(--valid);
+    }
+
+    input.invalid {
+      border-color: var(--invalid);
+    }
+
+    .error {
+      font-size: 0.78rem;
+      color: var(--invalid);
+      min-height: 1em;
+      margin-top: 0.2rem;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--valid);
+      text-align: center;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.7rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: not-allowed;
+      color: #9ca3af;
+      background: #e5e7eb;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s, color 0.2s;
+    }
+
+    button[type="submit"].enabled {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #f9fafb;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    button[type="submit"].enabled:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 25px rgba(37, 99, 235, 0.45);
+    }
+
+    button[type="submit"].enabled:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.25rem;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Register</h1>
+    <p class="subtitle">Registration form</p>
+
+    <form id="registrationForm" novalidate>
+      <div class="form-group">
+        <label for="name">Name (min 3 characters)</label>
+        <input type="text" id="name" />
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email (must contain @ and .)</label>
+        <input type="email" id="email" />
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (≥ 6 chars + number)</label>
+        <input type="password" id="password" />
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password (must match)</label>
+        <input type="password" id="confirmPassword" />
+        <div class="error" id="confirmPasswordError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age (18–60)</label>
+        <input type="number" id="age" />
+        <div class="error" id="ageError"></div>
+      </div>
+
+      <button type="submit" id="submitBtn" disabled>Submit</button>
+      <div class="success-message" id="successMessage">
+        Form submitted successfully (validation demo).
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+    const ageInput = document.getElementById("age");
+    const submitBtn = document.getElementById("submitBtn");
+    const successMessage = document.getElementById("successMessage");
+
+    const validators = {
+      name(value) {
+        if (value.trim().length < 3) return "Name must be at least 3 characters.";
+        return "";
+      },
+      email(value) {
+        if (!value.includes("@") || !value.includes(".")) {
+          return "Email must contain '@' and '.'.";
+        }
+        return "";
+      },
+      password(value) {
+        if (value.length < 6) return "Password must be at least 6 characters.";
+        if (!/\d/.test(value)) return "Password must contain at least one number.";
+        return "";
+      },
+      confirmPassword(value) {
+        if (value !== passwordInput.value) return "Passwords do not match.";
+        return "";
+      },
+      age(value) {
+        if (!value) return "Age is required.";
+        const num = Number(value);
+        if (Number.isNaN(num)) return "Age must be a number.";
+        if (num < 18 || num > 60) return "Age must be between 18 and 60.";
+        return "";
+      }
+    };
+
+    function setFieldState(input, errorElement, errorText) {
+      if (errorText) {
+        input.classList.remove("valid");
+        input.classList.add("invalid");
+        errorElement.textContent = errorText;
+      } else if (input.value.trim() !== "") {
+        input.classList.remove("invalid");
+        input.classList.add("valid");
+        errorElement.textContent = "";
+      } else {
+        input.classList.remove("invalid", "valid");
+        errorElement.textContent = "";
+      }
+    }
+
+    function validateField(field) {
+      let error = "";
+      switch (field) {
+        case "name":
+          error = validators.name(nameInput.value);
+          setFieldState(nameInput, document.getElementById("nameError"), error);
+          break;
+        case "email":
+          error = validators.email(emailInput.value);
+          setFieldState(emailInput, document.getElementById("emailError"), error);
+          break;
+        case "password":
+          error = validators.password(passwordInput.value);
+          setFieldState(passwordInput, document.getElementById("passwordError"), error);
+          validateField("confirmPassword");
+          break;
+        case "confirmPassword":
+          error = validators.confirmPassword(confirmPasswordInput.value);
+          setFieldState(
+            confirmPasswordInput,
+            document.getElementById("confirmPasswordError"),
+            error
+          );
+          break;
+        case "age":
+          error = validators.age(ageInput.value);
+          setFieldState(ageInput, document.getElementById("ageError"), error);
+          break;
+      }
+      updateSubmitState();
+    }
+
+    function updateSubmitState() {
+      const errors = [
+        validators.name(nameInput.value),
+        validators.email(emailInput.value),
+        validators.password(passwordInput.value),
+        validators.confirmPassword(confirmPasswordInput.value),
+        validators.age(ageInput.value)
+      ];
+      const allFilled =
+        nameInput.value &&
+        emailInput.value &&
+        passwordInput.value &&
+        confirmPasswordInput.value &&
+        ageInput.value;
+
+      const hasError = errors.some((e) => e !== "");
+      if (!hasError && allFilled) {
+        submitBtn.disabled = false;
+        submitBtn.classList.add("enabled");
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.classList.remove("enabled");
+      }
+    }
+
+    nameInput.addEventListener("input", () => validateField("name"));
+    emailInput.addEventListener("input", () => validateField("email"));
+    passwordInput.addEventListener("input", () => validateField("password"));
+    confirmPasswordInput.addEventListener("input", () => validateField("confirmPassword"));
+    ageInput.addEventListener("input", () => validateField("age"));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      successMessage.style.display = "block";
+      setTimeout(() => {
+        successMessage.style.display = "none";
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
