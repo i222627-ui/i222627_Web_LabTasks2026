@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task 5 - Counter Application</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #a5b4fc, #1e293b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: #111827;
+    }
+
+    .counter-card {
+      width: 100%;
+      max-width: 360px;
+      background: #f9fafb;
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.6);
+    }
+
+    .counter-card h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .count-display {
+      margin: 1rem auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #22c55e, #22d3ee);
+      color: #0f172a;
+      box-shadow: inset 0 0 0 3px rgba(15, 23, 42, 0.15);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .buttons button {
+      min-width: 90px;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f9fafb;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.35);
+      transition: transform 0.1s, box-shadow 0.1s, filter 0.1s;
+    }
+
+    .buttons button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .buttons button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.35);
+    }
+
+    .btn-inc {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .btn-dec {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+    }
+
+    .btn-reset {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    }
+
+    .info {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 480px) {
+      .counter-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="counter-card">
+    <h1>Counter</h1>
+    <div class="count-display" id="countDisplay">0</div>
+
+    <div class="buttons">
+      <button class="btn-inc" id="incBtn">Increment</button>
+      <button class="btn-dec" id="decBtn">Decrement</button>
+      <button class="btn-reset" id="resetBtn">Reset</button>
+    </div>
+
+    <p class="info">Use the buttons to change the count.</p>
+  </div>
+
+  <script>
+    const countDisplay = document.getElementById("countDisplay");
+    const incBtn = document.getElementById("incBtn");
+    const decBtn = document.getElementById("decBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let count = 0;
+
+    function updateDisplay() {
+      countDisplay.textContent = count;
+    }
+
+    incBtn.addEventListener("click", () => {
+      count += 1;
+      updateDisplay();
+    });
+
+    decBtn.addEventListener("click", () => {
+      count -= 1;
+      updateDisplay();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      updateDisplay();
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>
