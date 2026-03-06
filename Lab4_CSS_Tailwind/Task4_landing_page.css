@@ -1,0 +1,124 @@
+/* Task 4: Smart Workflow Management Platform - Custom CSS enhancements */
+
+.hero-section {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0a1a4f 50%, #0c0f2e 100%);
+  min-height: 60vh;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: #ffffff;
+  color: #1e3a8a;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  background: #e0e7ff;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.hero-illustration svg rect,
+.hero-illustration svg circle,
+.hero-illustration svg path {
+  transition: opacity 0.2s;
+}
+
+.hero-section:hover .hero-illustration svg .fill-white\/20 {
+  opacity: 0.9;
+}
+
+/* Feature cards - hover */
+.feature-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.feature-card:hover {
+  box-shadow: 0 10px 40px rgba(30, 58, 138, 0.12);
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+}
+
+.feature-icon {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  transition: background 0.25s, color 0.25s;
+}
+
+.feature-card:hover .feature-icon {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+/* Testimonial cards */
+.testimonial-card {
+  padding: 1.5rem 2rem;
+  background: #f9fafb;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: #bfdbfe;
+}
+
+/* Footer */
+.footer-section {
+  background: #0a1a4f;
+  color: #e0e7ff;
+}
+
+.footer-link {
+  color: #93c5fd;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+}
+
+.footer-social {
+  color: #93c5fd;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footer-social:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
