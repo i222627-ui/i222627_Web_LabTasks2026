@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 5 - Nested Table with Sort & Search</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .nested-table-controls { margin-bottom: 0.9rem; }
+    .search-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+    .search-input { padding: 0.35rem 0.6rem; border-radius: 0.6rem; border: 1px solid rgba(148,163,184,0.6); background: rgba(15,23,42,0.95); color: #e5e7eb; font-size: 0.88rem; min-width: 200px; }
+    .nested-table-wrapper { overflow-x: auto; border-radius: 0.9rem; border: 1px solid rgba(75,85,99,0.9); }
+    .nested-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .nested-table th, .nested-table td { padding: 0.4rem 0.6rem; border: 1px solid rgba(55,65,81,0.95); text-align: left; }
+    .nested-table th.sortable { cursor: pointer; user-select: none; }
+    .nested-table th.sortable:hover { background: rgba(59,130,246,0.2); }
+    .nested-table .nested-detail-row td:first-child { padding-left: 2rem; }
+    .nested-table .score-low { background: rgba(220,38,38,0.2); color: #fecaca; }
+    .nested-table .expand-btn { width: 1.5rem; height: 1.5rem; border-radius: 0.25rem; border: 1px solid rgba(148,163,184,0.6); background: rgba(15,23,42,0.9); color: #e5e7eb; cursor: pointer; margin-right: 0.35rem; }
+    .nested-table .nested-detail-row.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-inner">
+      <h1>Task 5 &mdash; Nested Table with Sort & Search</h1>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card-section">
+      <h2>Students with Courses and Scores</h2>
+      <p class="section-description">
+        Nested table with column sorting, search by name or course, score highlighting, and expand/collapse.
+      </p>
+
+      <div class="nested-table-controls">
+        <label class="search-label">
+          Search (name or course):
+          <input type="text" id="studentSearchInput" placeholder="Type to filter..." class="search-input" />
+        </label>
+      </div>
+
+      <div id="nestedTableWrapper" class="nested-table-wrapper">
+        <table id="nestedTable" class="nested-table">
+          <thead>
+            <tr>
+              <th data-sort="name" class="sortable">Student Name <span class="sort-icon"></span></th>
+              <th data-sort="course" class="sortable">Course <span class="sort-icon"></span></th>
+              <th data-sort="score" class="sortable">Score <span class="sort-icon"></span></th>
+            </tr>
+          </thead>
+          <tbody id="nestedTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <small>Task 5 &mdash; Nested Table</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

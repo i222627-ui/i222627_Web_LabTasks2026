@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 2 - Interactive Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-inner">
+      <h1>Task 2 &mdash; Interactive Quiz</h1>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card-section">
+      <h2>Interactive Quiz with Scoreboard</h2>
+      <p class="section-description">
+        Multiple-choice quiz showing one question at a time with a dynamic scoreboard and progress bar.
+      </p>
+
+      <div class="quiz-wrapper">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quizProgressBar"></div>
+        </div>
+
+        <div id="quizContainer" class="quiz-container">
+          <!-- Question injected by JavaScript -->
+        </div>
+
+        <div class="quiz-controls">
+          <button id="prevQuestionBtn" class="btn" disabled>Previous</button>
+          <button id="nextQuestionBtn" class="btn btn-primary">Next</button>
+          <button id="submitQuizBtn" class="btn btn-accent hidden">Submit Quiz</button>
+        </div>
+      </div>
+
+      <div id="scoreboardSection" class="scoreboard-section hidden">
+        <h3>Scoreboard</h3>
+        <table id="scoreboardTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question</th>
+              <th>Your Answer</th>
+              <th>Correct Answer</th>
+              <th>Marks</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="totalScoreText" class="total-score-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <small>Task 2 &mdash; Interactive Quiz</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,12 @@
+{
+  "name": "lab7-server",
+  "version": "1.0.0",
+  "description": "Task 6 and Task 7 Express servers (separate files)",
+  "scripts": {
+    "task6": "node task6-products.js",
+    "task7": "node task7-students.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
