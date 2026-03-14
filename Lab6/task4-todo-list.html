@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task 4 - Dynamic Todo List Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: #111827;
+    }
+
+    .todo-app {
+      width: 100%;
+      max-width: 480px;
+      background: #f9fafb;
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.6);
+    }
+
+    .todo-header {
+      margin-bottom: 1rem;
+    }
+
+    .todo-header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .todo-header p {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .todo-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .todo-input-row input {
+      flex: 1 1 180px;
+      padding: 0.6rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      font-size: 0.95rem;
+      background: #f3f4f6;
+      transition: box-shadow 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .todo-input-row input:focus {
+      background: #ffffff;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+    }
+
+    .todo-input-row button {
+      flex: 0 0 auto;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f9fafb;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.5);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+
+    .todo-input-row button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.6);
+    }
+
+    .todo-input-row button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.5);
+    }
+
+    .error-message {
+      font-size: 0.8rem;
+      color: #dc2626;
+      min-height: 1em;
+    }
+
+    ul.todo-list {
+      list-style: none;
+      margin-top: 0.75rem;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    ul.todo-list li {
+      background: #ffffff;
+      border-radius: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+
+    ul.todo-list li:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 20px rgba(15, 23, 42, 0.14);
+      background: #f3f4ff;
+    }
+
+    .task-text {
+      font-size: 0.95rem;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .delete-btn {
+      flex: 0 0 auto;
+      border: none;
+      cursor: pointer;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .delete-btn:hover {
+      background: #fecaca;
+      transform: translateY(-1px);
+    }
+
+    .delete-btn:active {
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      font-size: 0.9rem;
+      color: #6b7280;
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .todo-app {
+        padding: 1.25rem;
+      }
+
+      .todo-input-row button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-app">
+    <div class="todo-header">
+      <h1>Todo List</h1>
+      <p>Add, view, and remove your tasks.</p>
+    </div>
+
+    <div class="todo-input-row">
+      <input type="text" id="taskInput" placeholder="Enter a new task..." />
+      <button id="addTaskBtn">Add Task</button>
+    </div>
+    <div class="error-message" id="errorMessage"></div>
+
+    <ul class="todo-list" id="todoList"></ul>
+    <p class="empty-state" id="emptyState">No tasks yet. Start by adding one!</p>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const addTaskBtn = document.getElementById("addTaskBtn");
+    const todoList = document.getElementById("todoList");
+    const errorMessage = document.getElementById("errorMessage");
+    const emptyState = document.getElementById("emptyState");
+
+    function updateEmptyState() {
+      const hasTasks = todoList.children.length > 0;
+      emptyState.style.display = hasTasks ? "none" : "block";
+    }
+
+    function createTaskElement(text) {
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.className = "task-text";
+      span.textContent = text;
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.className = "delete-btn";
+      deleteBtn.textContent = "×";
+      deleteBtn.title = "Delete task";
+
+      deleteBtn.addEventListener("click", () => {
+        li.classList.add("removing");
+        li.style.opacity = "0";
+        li.style.transform = "translateY(-3px)";
+        setTimeout(() => {
+          li.remove();
+          updateEmptyState();
+        }, 150);
+      });
+
+      li.appendChild(span);
+      li.appendChild(deleteBtn);
+      return li;
+    }
+
+    function addTask() {
+      const value = taskInput.value.trim();
+      if (!value) {
+        errorMessage.textContent = "Task cannot be empty.";
+        return;
+      }
+      errorMessage.textContent = "";
+      const taskElement = createTaskElement(value);
+      todoList.appendChild(taskElement);
+      taskInput.value = "";
+      taskInput.focus();
+      updateEmptyState();
+    }
+
+    addTaskBtn.addEventListener("click", addTask);
+
+    taskInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        addTask();
+      }
+    });
+
+    updateEmptyState();
+  </script>
+</body>
+</html>
