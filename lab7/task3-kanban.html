@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 3 - Mini Kanban Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-inner">
+      <h1>Task 3 &mdash; Mini Kanban Board</h1>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card-section">
+      <h2>Mini Kanban Board</h2>
+      <p class="section-description">
+        Add tasks, drag them between columns, change priority colours, and persist board state in localStorage.
+      </p>
+
+      <form id="kanbanForm" class="kanban-form">
+        <input type="text" id="taskTitleInput" placeholder="Task title..." required />
+        <select id="taskPriorityInput">
+          <option value="low">Low Priority</option>
+          <option value="medium">Medium Priority</option>
+          <option value="high">High Priority</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+
+      <div class="kanban-board">
+        <div class="kanban-column" data-column="todo">
+          <h3>To-Do</h3>
+          <div class="kanban-column-body" id="todoColumn"></div>
+        </div>
+        <div class="kanban-column" data-column="in-progress">
+          <h3>In Progress</h3>
+          <div class="kanban-column-body" id="inProgressColumn"></div>
+        </div>
+        <div class="kanban-column" data-column="done">
+          <h3>Done</h3>
+          <div class="kanban-column-body" id="doneColumn"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <small>Task 3 &mdash; Mini Kanban Board</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

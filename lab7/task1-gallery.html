@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 1 - Image Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-inner">
+      <h1>Task 1 &mdash; Image Gallery</h1>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card-section">
+      <h2>Image Gallery with Filtering and Modal</h2>
+      <p class="section-description">
+        Dynamically generated gallery with category filters and a modal preview.
+      </p>
+
+      <form id="galleryForm" class="gallery-form">
+        <input type="url" id="imageUrlInput" placeholder="Image URL" required />
+        <input type="text" id="imageTitleInput" placeholder="Title" required />
+        <input type="text" id="imageDescriptionInput" placeholder="Description" />
+        <select id="imageCategorySelect">
+          <option value="Nature">Nature</option>
+          <option value="Architecture">Architecture</option>
+          <option value="Animals">Animals</option>
+        </select>
+        <button type="submit" class="btn">Add Image</button>
+      </form>
+
+      <div class="gallery-controls">
+        <button class="btn filter-btn active" data-filter="all">All</button>
+        <div id="dynamicFilterButtons" class="filter-dynamic"></div>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <!-- Modal -->
+    <div id="imageModal" class="modal hidden">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <img id="modalImage" src="" alt="Large view" />
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <small>Task 1 &mdash; Image Gallery</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
